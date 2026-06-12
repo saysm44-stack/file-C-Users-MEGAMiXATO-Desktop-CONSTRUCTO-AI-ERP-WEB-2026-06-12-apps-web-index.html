@@ -1,0 +1,19 @@
+{
+  "name": "constructo-ai-erp-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node tools/web-server.mjs --source",
+    "build": "node tools/build-web.mjs",
+    "preview": "node tools/web-server.mjs --dist",
+    "dev:api": "npm --prefix apps/api run dev",
+    "build:api": "npm --prefix apps/api run build",
+    "typecheck:api": "npm --prefix apps/api run typecheck",
+    "deploy:firebase": "npm run build && firebase deploy --only hosting,firestore:rules,storage",
+    "deploy:vercel": "npm run build && vercel --prod"
+  }
+}
